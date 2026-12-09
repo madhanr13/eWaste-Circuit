@@ -1,5 +1,6 @@
 import { escape } from '../lib/format';
 import { isDark } from '../lib/theme';
+import { icon } from '../components/icons';
 
 export type WorkspaceTab = 'planner' | 'dataset' | 'method';
 
@@ -28,7 +29,7 @@ export function workspaceLayout(options: LayoutOptions): string {
   const navigation = tabs
     .map(
       (item) => `
-    <button data-tab="${item.id}" aria-current="${tab === item.id ? 'page' : 'false'}" class="${tab === item.id ? 'active' : ''}">${item.label}</button>
+    <button data-tab="${item.id}" aria-current="${tab === item.id ? 'page' : 'false'}" class="${tab === item.id ? 'active' : ''}">${icon(item.id as WorkspaceTab)}${item.label}</button>
   `,
     )
     .join('');

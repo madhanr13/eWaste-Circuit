@@ -1,0 +1,88 @@
+/* Header layout is intentionally independent of the planning workspace. */
+.topbar {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 0 36px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.7px;
+}
+.brand svg {
+  width: 26px;
+  height: 26px;
+  color: var(--accent);
+}
+.brand-description {
+  color: var(--muted);
+  border-left: 1px solid var(--line);
+  padding-left: 24px;
+  font-size: 12px;
+}
+.header-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.text-link {
+  font-size: 12px;
+  color: var(--muted);
+  text-decoration: none;
+}
+.text-link:hover {
+  color: var(--text);
+}
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 7px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--text);
+  border-radius: 6px;
+}
+.theme-toggle:hover {
+  background: var(--hover);
+}
+.theme-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+.sun-icon {
+  display: none;
+}
+[data-theme='dark'] .sun-icon {
+  display: block;
+}
+[data-theme='dark'] .moon-icon {
+  display: none;
+}
+@media (max-width: 1000px) {
+  .topbar {
+    padding: 0 24px;
+  }
+}
+@media (max-width: 720px) {
+  .topbar {
+    height: 58px;
+    padding: 0 18px;
+  }
+  .brand-description {
+    display: none;
+  }
+  .header-actions {
+    gap: 18px;
+  }
+}

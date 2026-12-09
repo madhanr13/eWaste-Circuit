@@ -18,19 +18,19 @@ export function resultsView(state: PlannerState): string {
       const cost = result?.selected.reduce((total, index) => total + data.sites[index].cost, 0);
 
       return `
-      <tr class="${active === algorithm ? 'chosen' : ''}">
-        <td>
-          <label>
+      <label class="algorithm-option ${active === algorithm ? 'chosen' : ''}">
+          <span class="algorithm-heading">
             <input type="radio" name="algorithm" value="${algorithm}" ${active === algorithm ? 'checked' : ''}/>
-            <strong>${algorithm === 'greedy' ? 'Greedy' : 'Exact'}</strong>
-            <span class="algorithm-detail">${algorithm === 'greedy' ? 'Approximation' : 'Branch & bound'}</span>
-          </label>
-        </td>
-        <td>${result ? result.selected.length : '—'}</td>
-        <td>${cost !== undefined ? money(cost) : '—'}</td>
-        <td>${result ? result.ms.toFixed(1) + ' ms' : '—'}</td>
-        <td><span class="status ${result?.infeasible ? 'warn' : ''}">${resultStatus(result, busy)}</span></td>
-      </tr>
+            <span><strong>${algorithm === 'greedy' ? 'Greedy approximation' : 'Exact set cover'}</strong>
+            <span class="algorithm-detail">${algorithm === 'greedy' ? 'Cost per uncovered area' : 'Branch & bound'}</span></span>
+            <span class="status ${result?.infeasible ? 'warn' : ''}">${resultStatus(result, busy)}</span>
+          </span>
+          <span class="algorithm-numbers">
+            <span><span>Monthly cost</span><strong>${cost !== undefined ? money(cost) : '—'}</strong></span>
+            <span><span>Sites</span><strong>${result ? result.selected.length : '—'}</strong></span>
+            <span><span>Runtime</span><strong>${result ? result.ms.toFixed(1) + ' ms' : '—'}</strong></span>
+          </span>
+      </label>
     `;
     })
     .join('');
@@ -45,17 +45,12 @@ export function resultsView(state: PlannerState): string {
   }
 
   return `
-    <section class="panel comparison">
+    <section class="comparison">
       <div class="section-title">
-        <div><h2>Results</h2><p>Select an algorithm to view its plan.</p></div>
+        <div><h2>Compare plans</h2><p>Select a plan to display its coverage.</p></div>
         <span class="subtle-chip">${objective === 'cost' ? 'Minimum cost' : 'Minimum sites'}</span>
       </div>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Algorithm</th><th>Sites</th><th>Monthly cost</th><th>Runtime</th><th>Status</th></tr></thead>
-          <tbody>${rows}</tbody>
-        </table>
-      </div>
+      <div class="algorithm-options" role="group" aria-label="Algorithm results">${rows}</div>
       ${comparison}
       <div class="status-line" role="status" aria-live="polite">${escape(message)}</div>
     </section>
